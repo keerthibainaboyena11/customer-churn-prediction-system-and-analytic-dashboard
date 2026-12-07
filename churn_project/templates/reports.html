@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="mb-4">
+    <h2 class="fw-bold">Reports</h2>
+    <p class="text-muted">Download a summary of all churn predictions made so far.</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card p-4 h-100">
+        <h6 class="fw-semibold mb-3">Overview</h6>
+        <ul class="list-group list-group-flush">
+          {% for k, v in stats.items() %}
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span class="text-muted">{{ k }}</span>
+            <span class="fw-semibold">{{ v }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-4 h-100">
+        <h6 class="fw-semibold mb-3">Download Reports</h6>
+        <p class="text-muted small">Export the prediction history as a formatted PDF or a raw CSV file.</p>
+        <div class="d-grid gap-2">
+          <a href="{{ url_for('report_pdf') }}" class="btn btn-outline-primary"><i class="bi bi-file-earmark-pdf"></i> Download PDF Report</a>
+          <a href="{{ url_for('report_csv') }}" class="btn btn-outline-primary"><i class="bi bi-file-earmark-spreadsheet"></i> Download CSV Report</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

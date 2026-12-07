@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<section class="hero-section text-center">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-cpu"></i> Powered by Machine Learning</span>
+    <h1 class="display-4 fw-bold mt-4">Predict Customer Churn Before It Happens</h1>
+    <p class="lead col-lg-8 mx-auto mt-3" style="color:#dbeafe;">
+      ChurnGuard combines Scikit-learn models with an interactive analytics dashboard so you can
+      identify at-risk customers, understand why they're leaving, and act before they do.
+    </p>
+    <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+      {% if current_user %}
+      <a href="{{ url_for('predict') }}" class="btn btn-light btn-lg text-primary fw-semibold px-4"><i class="bi bi-lightning-charge-fill"></i> Run a Prediction</a>
+      <a href="{{ url_for('analytics') }}" class="btn btn-outline-light btn-lg px-4">View Analytics</a>
+      {% else %}
+      <a href="{{ url_for('register') }}" class="btn btn-light btn-lg text-primary fw-semibold px-4"><i class="bi bi-rocket-takeoff"></i> Get Started Free</a>
+      <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg px-4">Learn More</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row text-center g-4">
+    <div class="col-6 col-md-3">
+      <h2 class="fw-bold text-primary">5</h2>
+      <p class="text-muted small mb-0">ML Models Compared</p>
+    </div>
+    <div class="col-6 col-md-3">
+      <h2 class="fw-bold text-primary">15+</h2>
+      <p class="text-muted small mb-0">Interactive Charts</p>
+    </div>
+    <div class="col-6 col-md-3">
+      <h2 class="fw-bold text-primary">Bulk</h2>
+      <p class="text-muted small mb-0">CSV Prediction Support</p>
+    </div>
+    <div class="col-6 col-md-3">
+      <h2 class="fw-bold text-primary">PDF/CSV</h2>
+      <p class="text-muted small mb-0">Exportable Reports</p>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="text-center mb-5">
+    <h2 class="section-title">Everything You Need to Fight Churn</h2>
+    <p class="section-subtitle">A full pipeline from raw customer data to actionable retention insights.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card feature-card h-100 p-4">
+        <div class="icon-circle bg-grad-blue mb-3"><i class="bi bi-person-lines-fill"></i></div>
+        <h5 class="fw-semibold">Single Customer Prediction</h5>
+        <p class="text-muted small">Enter a customer's profile and instantly get a churn likelihood, risk level, and tailored retention tips.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card feature-card h-100 p-4">
+        <div class="icon-circle bg-grad-teal mb-3"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+        <h5 class="fw-semibold">Bulk CSV Predictions</h5>
+        <p class="text-muted small">Upload an entire customer list and score every record in seconds, with results ready to download.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card feature-card h-100 p-4">
+        <div class="icon-circle bg-grad-amber mb-3"><i class="bi bi-bar-chart-line"></i></div>
+        <h5 class="fw-semibold">Analytics Dashboard</h5>
+        <p class="text-muted small">Explore churn trends by contract, tenure, payment method, and more with live Chart.js visualizations.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card feature-card h-100 p-4">
+        <div class="icon-circle bg-grad-red mb-3"><i class="bi bi-diagram-3"></i></div>
+        <h5 class="fw-semibold">Model Comparison</h5>
+        <p class="text-muted small">Logistic Regression, Decision Tree, Random Forest, SVM, and KNN are trained and benchmarked automatically.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card feature-card h-100 p-4">
+        <div class="icon-circle bg-grad-blue mb-3"><i class="bi bi-clock-history"></i></div>
+        <h5 class="fw-semibold">Prediction History</h5>
+        <p class="text-muted small">Every prediction is logged with search, filtering, and pagination so nothing gets lost.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card feature-card h-100 p-4">
+        <div class="icon-circle bg-grad-teal mb-3"><i class="bi bi-file-earmark-pdf"></i></div>
+        <h5 class="fw-semibold">Downloadable Reports</h5>
+        <p class="text-muted small">Export polished PDF and CSV reports for stakeholders in a couple of clicks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="text-center mb-4">
+    <h2 class="section-title">Built With</h2>
+  </div>
+  <div class="d-flex flex-wrap justify-content-center gap-3">
+    {% for tech in ["Python", "Flask", "SQLite", "Scikit-learn", "Pandas", "NumPy", "Chart.js", "Bootstrap 5", "Matplotlib", "Joblib"] %}
+    <span class="badge rounded-pill text-bg-light border px-3 py-2 fs-6">{{ tech }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="py-5" style="background: linear-gradient(135deg,#1e3a8a,#2563eb);">
+  <div class="container text-center text-white">
+    <h2 class="fw-bold">Ready to reduce customer churn?</h2>
+    <p class="lead mb-4" style="color:#dbeafe;">Create a free account and start predicting in minutes.</p>
+    {% if not current_user %}
+    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg text-primary fw-semibold px-5">Create Free Account</a>
+    {% else %}
+    <a href="{{ url_for('predict') }}" class="btn btn-light btn-lg text-primary fw-semibold px-5">Go to Prediction Tool</a>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

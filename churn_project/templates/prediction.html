@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}Predict Churn{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="mb-4">
+    <h2 class="fw-bold">Customer Churn Prediction</h2>
+    <p class="text-muted">Fill in the customer's details below to predict their likelihood of churning.</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card p-4">
+        <form method="POST" action="{{ url_for('predict') }}">
+          <div class="mb-3">
+            <label class="form-label">Customer Name (optional)</label>
+            <input type="text" name="customer_name" class="form-control" placeholder="e.g. John Smith" value="{{ form.get('customer_name','') }}">
+          </div>
+
+          <h6 class="fw-semibold text-primary mt-4 mb-3">Demographics</h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Gender</label>
+              <select name="gender" class="form-select">
+                {% for opt in options['gender'] %}<option value="{{ opt }}" {% if form.get('gender')==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Senior Citizen</label>
+              <select name="SeniorCitizen" class="form-select">
+                <option value="0" {% if form.get('SeniorCitizen')=='0' %}selected{% endif %}>No</option>
+                <option value="1" {% if form.get('SeniorCitizen')=='1' %}selected{% endif %}>Yes</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Has Partner</label>
+              <select name="Partner" class="form-select">
+                {% for opt in options['Partner'] %}<option value="{{ opt }}" {% if form.get('Partner')==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Has Dependents</label>
+              <select name="Dependents" class="form-select">
+                {% for opt in options['Dependents'] %}<option value="{{ opt }}" {% if form.get('Dependents')==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <h6 class="fw-semibold text-primary mt-4 mb-3">Account Information</h6>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Tenure (months)</label>
+              <input type="number" min="0" max="100" name="tenure" class="form-control" value="{{ form.get('tenure', 12) }}" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Monthly Charges ($)</label>
+              <input type="number" step="0.01" min="0" name="MonthlyCharges" class="form-control" value="{{ form.get('MonthlyCharges', 65.00) }}" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Total Charges ($)</label>
+              <input type="number" step="0.01" min="0" name="TotalCharges" class="form-control" value="{{ form.get('TotalCharges', 780.00) }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Contract</label>
+              <select name="Contract" class="form-select">
+                {% for opt in options['Contract'] %}<option value="{{ opt }}" {% if form.get('Contract')==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Paperless Billing</label>
+              <select name="PaperlessBilling" class="form-select">
+                {% for opt in options['PaperlessBilling'] %}<option value="{{ opt }}" {% if form.get('PaperlessBilling')==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Payment Method</label>
+              <select name="PaymentMethod" class="form-select">
+                {% for opt in options['PaymentMethod'] %}<option value="{{ opt }}" {% if form.get('PaymentMethod')==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <h6 class="fw-semibold text-primary mt-4 mb-3">Phone &amp; Internet Services</h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Phone Service</label>
+              <select name="PhoneService" class="form-select" id="phoneService">
+                {% for opt in options['PhoneService'] %}<option value="{{ opt }}" {% if form.get('PhoneService')==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Multiple Lines</label>
+              <select name="MultipleLines" class="form-select">
+                {% for opt in options['MultipleLines'] %}<option value="{{ opt }}" {% if form.get('MultipleLines')==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Internet Service</label>
+              <select name="InternetService" class="form-select">
+                {% for opt in options['InternetService'] %}<option value="{{ opt }}" {% if form.get('InternetService')==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+            {% for field, label in [
+              ('OnlineSecurity','Online Security'), ('OnlineBackup','Online Backup'),
+              ('DeviceProtection','Device Protection'), ('TechSupport','Tech Support'),
+              ('StreamingTV','Streaming TV'), ('StreamingMovies','Streaming Movies')
+            ] %}
+            <div class="col-md-6">
+              <label class="form-label">{{ label }}</label>
+              <select name="{{ field }}" class="form-select">
+                {% for opt in options[field] %}<option value="{{ opt }}" {% if form.get(field)==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+              </select>
+            </div>
+            {% endfor %}
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 fw-semibold py-2 mt-4">
+            <i class="bi bi-lightning-charge-fill"></i> Predict Churn
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      {% if result %}
+      <div class="card p-4 mb-3">
+        <h6 class="fw-semibold text-muted mb-3">PREDICTION RESULT</h6>
+        {% if result.prediction == 'Yes' %}
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="icon-circle bg-grad-red"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          <div>
+            <h4 class="fw-bold text-danger mb-0">Likely to Churn</h4>
+            <span class="text-muted small">This customer shows high churn risk indicators.</span>
+          </div>
+        </div>
+        {% else %}
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="icon-circle bg-grad-teal"><i class="bi bi-check-circle-fill"></i></div>
+          <div>
+            <h4 class="fw-bold text-success mb-0">Likely to Stay</h4>
+            <span class="text-muted small">This customer appears to be a stable, loyal account.</span>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span>Churn Probability</span>
+            <span class="fw-semibold">{{ (result.probability * 100) | round(1) }}%</span>
+          </div>
+          <div class="progress">
+            <div class="progress-bar {% if result.prediction=='Yes' %}bg-danger{% else %}bg-success{% endif %}" style="width: {{ (result.probability*100)|round(1) }}%"></div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <span class="small text-muted">Risk Level</span><br>
+          <span class="badge badge-risk-{{ result.risk_level|lower }} fs-6 mt-1">{{ result.risk_level }}</span>
+        </div>
+
+        <h6 class="fw-semibold mt-3">Retention Recommendations</h6>
+        <ul class="text-muted small">
+          {% for tip in result.recommendations %}
+          <li>{{ tip }}</li>
+          {% endfor %}
+        </ul>
+
+        <a href="{{ url_for('download_prediction_pdf') }}" class="btn btn-outline-primary btn-sm mt-2">
+          <i class="bi bi-file-earmark-pdf"></i> Download PDF Report
+        </a>
+      </div>
+      {% else %}
+      <div class="card p-4 text-center text-muted">
+        <i class="bi bi-clipboard-data fs-1 mb-3"></i>
+        <p class="mb-0">Fill out the form and click <strong>Predict Churn</strong> to see results here.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

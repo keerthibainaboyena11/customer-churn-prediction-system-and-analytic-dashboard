@@ -1,0 +1,153 @@
+:root {
+  --brand-navy: #0f2b5b;
+  --brand-blue: #2563eb;
+  --brand-blue-light: #60a5fa;
+  --brand-teal: #0ea5a3;
+  --brand-amber: #f59e0b;
+  --brand-red: #ef4444;
+  --brand-bg: #f5f7fb;
+  --brand-card-radius: 16px;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background-color: var(--brand-bg);
+  color: #1f2937;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+  font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+  background: linear-gradient(90deg, var(--brand-navy), var(--brand-blue));
+  box-shadow: 0 2px 12px rgba(15, 43, 91, 0.25);
+}
+.app-navbar .nav-link {
+  font-weight: 500;
+  color: #e2e8f0;
+}
+.app-navbar .nav-link:hover {
+  color: #ffffff;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  background: var(--brand-navy);
+}
+.footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+  background: radial-gradient(circle at top right, #1d4ed8 0%, #0f2b5b 60%);
+  color: white;
+  padding: 90px 0 100px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.5;
+}
+.hero-section .container { position: relative; z-index: 1; }
+.hero-badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 30px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  display: inline-block;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: none;
+  border-radius: var(--brand-card-radius);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.feature-card:hover, .stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+.icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+}
+
+.stat-card {
+  border-radius: var(--brand-card-radius);
+  padding: 1.4rem;
+  color: white;
+}
+.stat-card h3 { font-weight: 700; font-size: 2rem; margin-bottom: 0; }
+.stat-card .stat-label { opacity: .9; font-size: .9rem; }
+.bg-grad-blue { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+.bg-grad-red { background: linear-gradient(135deg, #ef4444, #991b1b); }
+.bg-grad-teal { background: linear-gradient(135deg, #0ea5a3, #0f766e); }
+.bg-grad-amber { background: linear-gradient(135deg, #f59e0b, #b45309); }
+
+/* ---------- Auth pages ---------- */
+.auth-wrapper {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+.auth-card {
+  max-width: 460px;
+  width: 100%;
+  border-radius: 20px;
+  padding: 2.2rem;
+}
+
+/* ---------- Risk badges ---------- */
+.badge-risk-low { background-color: #16a34a; }
+.badge-risk-medium { background-color: #f59e0b; }
+.badge-risk-high { background-color: #ef4444; }
+
+/* ---------- Section spacing ---------- */
+.section-title {
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+.section-subtitle {
+  color: #64748b;
+}
+
+.table thead th {
+  background-color: #eef2ff;
+  color: #1e3a8a;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.chart-card { border-radius: var(--brand-card-radius); padding: 1.2rem; height: 100%; }
+
+.form-label { font-weight: 500; }
+
+.progress { border-radius: 10px; height: 10px; }
+
+.timeline-dot {
+  width: 12px; height: 12px; border-radius: 50%; background: var(--brand-blue); display: inline-block;
+}

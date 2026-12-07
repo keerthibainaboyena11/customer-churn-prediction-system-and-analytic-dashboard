@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Bulk Prediction{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="mb-4">
+    <h2 class="fw-bold">Bulk Churn Prediction</h2>
+    <p class="text-muted">Upload a CSV file of customers to predict churn for all of them at once.</p>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <form method="POST" action="{{ url_for('bulk') }}" enctype="multipart/form-data" class="row g-3 align-items-end">
+      <div class="col-md-8">
+        <label class="form-label">CSV File</label>
+        <input type="file" name="csv_file" accept=".csv" class="form-control" required>
+        <div class="form-text">
+          Recommended columns: gender, SeniorCitizen, Partner, Dependents, tenure, PhoneService, MultipleLines,
+          InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies,
+          Contract, PaperlessBilling, PaymentMethod, MonthlyCharges, TotalCharges. Missing columns default to
+          reasonable values automatically.
+        </div>
+      </div>
+      <div class="col-md-4">
+        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-upload"></i> Upload &amp; Predict</button>
+      </div>
+    </form>
+  </div>
+
+  {% if summary %}
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="stat-card bg-grad-blue"><i class="bi bi-people-fill fs-3"></i><h3>{{ summary.total }}</h3><div class="stat-label">Total Customers</div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card bg-grad-red"><i class="bi bi-person-x-fill fs-3"></i><h3>{{ summary.churn }}</h3><div class="stat-label">Predicted to Churn</div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card bg-grad-teal"><i class="bi bi-person-check-fill fs-3"></i><h3>{{ summary.retained }}</h3><div class="stat-label">Predicted to Stay</div></div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if table_data %}
+  <div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h6 class="fw-semibold mb-0">Prediction Results {% if table_data|length == 50 %}(showing first 50 rows){% endif %}</h6>
+      <a href="{{ url_for('download_bulk_result', filename=result_filename) }}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-download"></i> Download Full CSV
+      </a>
+    </div>
+    <div class="table-responsive" style="max-height: 500px;">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            {% for col in columns %}
+            <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in table_data %}
+          <tr>
+            {% for col in columns %}
+            <td>
+              {% if col == 'Churn_Prediction' %}
+                {% if row[col] == 'Yes' %}<span class="badge text-bg-danger">Yes</span>{% else %}<span class="badge text-bg-success">No</span>{% endif %}
+              {% elif col == 'Risk_Level' %}
+                <span class="badge badge-risk-{{ row[col]|lower }}">{{ row[col] }}</span>
+              {% else %}
+                {{ row[col] }}
+              {% endif %}
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

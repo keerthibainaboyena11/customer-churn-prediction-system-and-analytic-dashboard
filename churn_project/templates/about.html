@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+
+<section class="py-5" style="background: linear-gradient(135deg,#0f2b5b,#2563eb);">
+  <div class="container text-center text-white py-4">
+    <h1 class="fw-bold">About ChurnGuard Analytics</h1>
+    <p class="lead" style="color:#dbeafe;">Understanding, predicting, and preventing customer churn with data science.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-6">
+      <h2 class="section-title">What is Customer Churn?</h2>
+      <p class="text-muted">
+        Customer churn refers to the percentage of customers who stop using a company's product or
+        service during a given period. For subscription-based and telecom businesses, churn is one
+        of the most important metrics to track because acquiring a new customer is typically far
+        more expensive than retaining an existing one.
+      </p>
+      <p class="text-muted">
+        By identifying customers who show early warning signs of churn — such as short contracts,
+        high monthly charges, or lack of add-on services — a business can proactively intervene
+        with retention offers, better support, or personalized outreach.
+      </p>
+    </div>
+    <div class="col-lg-6">
+      <div class="card p-4">
+        <h5 class="fw-semibold mb-3"><i class="bi bi-bullseye text-primary"></i> Project Objectives</h5>
+        <ul class="text-muted mb-0">
+          <li>Build an accurate, explainable churn prediction model.</li>
+          <li>Provide an intuitive UI for both single and bulk predictions.</li>
+          <li>Surface actionable analytics for business decision-makers.</li>
+          <li>Demonstrate a complete, production-style ML web application.</li>
+          <li>Keep the codebase approachable for beginners to learn from.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="section-title text-center mb-5">Machine Learning Workflow</h2>
+  <div class="row g-4">
+    {% set steps = [
+      ("1", "Data Collection", "bi-database", "A synthetic but realistic telecom customer dataset is generated with demographic, account, and service usage attributes."),
+      ("2", "Preprocessing", "bi-funnel", "Numeric features are scaled and categorical features are one-hot encoded using a shared scikit-learn pipeline."),
+      ("3", "Model Training", "bi-gear-wide-connected", "Five classifiers are trained: Logistic Regression, Decision Tree, Random Forest, SVM, and KNN."),
+      ("4", "Evaluation", "bi-clipboard-data", "Each model is scored on accuracy, precision, recall, F1, confusion matrix, and ROC-AUC."),
+      ("5", "Model Selection", "bi-trophy", "The best performing model (by F1 score) is serialized with Joblib and used for live predictions."),
+      ("6", "Deployment", "bi-cloud-arrow-up", "The saved model powers real-time single and bulk predictions inside this Flask web app."),
+    ] %}
+    {% for num, title, icon, desc in steps %}
+    <div class="col-md-4">
+      <div class="card h-100 p-4">
+        <div class="icon-circle bg-grad-blue mb-3"><i class="bi {{ icon }}"></i></div>
+        <h6 class="fw-semibold">{{ num }}. {{ title }}</h6>
+        <p class="text-muted small mb-0">{{ desc }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="section-title text-center mb-5">Our Team</h2>
+  <div class="row g-4 justify-content-center">
+    {% for name, role, icon in [
+      ("Data Science Team", "Model Development & Evaluation", "bi-graph-up"),
+      ("Backend Engineering", "Flask API & Database Design", "bi-server"),
+      ("Frontend Engineering", "UI/UX & Dashboard Design", "bi-palette")
+    ] %}
+    <div class="col-md-4 text-center">
+      <div class="card p-4 h-100">
+        <div class="icon-circle bg-grad-teal mx-auto mb-3"><i class="bi {{ icon }}"></i></div>
+        <h6 class="fw-semibold mb-1">{{ name }}</h6>
+        <p class="text-muted small mb-0">{{ role }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="section-title text-center mb-4">Technologies Used</h2>
+  <div class="d-flex flex-wrap justify-content-center gap-3">
+    {% for tech in ["Python 3", "Flask", "SQLite", "Scikit-learn", "Pandas", "NumPy", "Matplotlib", "Joblib", "Chart.js", "Bootstrap 5", "ReportLab"] %}
+    <span class="badge rounded-pill text-bg-light border px-3 py-2 fs-6">{{ tech }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

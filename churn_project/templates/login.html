@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="card auth-card shadow">
+    <div class="text-center mb-4">
+      <div class="icon-circle bg-grad-blue mx-auto mb-3"><i class="bi bi-shield-lock"></i></div>
+      <h3 class="fw-bold">Welcome Back</h3>
+      <p class="text-muted small">Log in to access your churn analytics dashboard.</p>
+    </div>
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="mb-3">
+        <label class="form-label">Username or Email</label>
+        <input type="text" name="username" class="form-control" placeholder="Enter username or email" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">Login</button>
+    </form>
+    <p class="text-center small text-muted mt-4 mb-0">
+      Don't have an account? <a href="{{ url_for('register') }}">Create one</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

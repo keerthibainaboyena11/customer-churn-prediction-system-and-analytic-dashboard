@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div class="container-fluid py-4 px-4">
+  <div class="mb-4">
+    <h2 class="fw-bold">Analytics Dashboard</h2>
+    <p class="text-muted">Live insights derived from every prediction made in ChurnGuard.</p>
+  </div>
+
+  <div class="row g-3 mb-4" id="summaryCards">
+    <div class="col-md-3 col-6">
+      <div class="stat-card bg-grad-blue"><i class="bi bi-people-fill fs-3"></i><h3 id="statTotal">-</h3><div class="stat-label">Total Customers</div></div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="stat-card bg-grad-red"><i class="bi bi-person-x-fill fs-3"></i><h3 id="statChurn">-</h3><div class="stat-label">Predicted Churn</div></div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="stat-card bg-grad-teal"><i class="bi bi-person-check-fill fs-3"></i><h3 id="statActive">-</h3><div class="stat-label">Active Customers</div></div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="stat-card bg-grad-amber"><i class="bi bi-percent fs-3"></i><h3 id="statPct">-</h3><div class="stat-label">Churn Percentage</div></div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-4">
+      <div class="card chart-card">
+        <h6 class="fw-semibold mb-3">Churn vs Retained</h6>
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card chart-card">
+        <h6 class="fw-semibold mb-3">Contract Type Distribution</h6>
+        <canvas id="contractChart"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card chart-card">
+        <h6 class="fw-semibold mb-3">Gender Distribution</h6>
+        <canvas id="genderChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="card chart-card">
+        <h6 class="fw-semibold mb-3">Monthly Churn Trend</h6>
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card chart-card">
+        <h6 class="fw-semibold mb-3">Internet Service Distribution</h6>
+        <canvas id="internetChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-4">
+      <div class="card chart-card">
+        <h6 class="fw-semibold mb-3">Payment Method Analysis</h6>
+        <canvas id="paymentChart"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card chart-card">
+        <h6 class="fw-semibold mb-3">Customer Tenure Analysis</h6>
+        <canvas id="tenureChart"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card chart-card">
+        <h6 class="fw-semibold mb-3">Monthly Charges Analysis</h6>
+        <canvas id="chargesChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h5 class="fw-semibold mb-3"><i class="bi bi-trophy text-primary"></i> Model Comparison &amp; Accuracy</h5>
+    {% if metrics and metrics.results %}
+    <p class="text-muted small">Best performing model: <strong>{{ metrics.best_model }}</strong> (F1 = {{ metrics.best_f1_score }}), trained on {{ metrics.trained_on_records }} records.</p>
+    <div class="table-responsive mb-4">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 Score</th><th>ROC-AUC</th></tr>
+        </thead>
+        <tbody>
+          {% for name, m in metrics.results.items() %}
+          <tr {% if name == metrics.best_model %}class="table-primary"{% endif %}>
+            <td class="fw-semibold">{{ name }} {% if name == metrics.best_model %}<i class="bi bi-star-fill text-warning"></i>{% endif %}</td>
+            <td>{{ (m.accuracy * 100) | round(2) }}%</td>
+            <td>{{ (m.precision * 100) | round(2) }}%</td>
+            <td>{{ (m.recall * 100) | round(2) }}%</td>
+            <td>{{ (m.f1_score * 100) | round(2) }}%</td>
+            <td>{{ (m.roc_auc * 100) | round(2) }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <canvas id="accuracyChart" height="90"></canvas>
+
+    <h6 class="fw-semibold mt-4 mb-3">Confusion Matrix &amp; ROC Curve ({{ metrics.best_model }})</h6>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <img src="{{ url_for('static', filename=metrics.results[metrics.best_model].confusion_matrix_chart) }}" class="img-fluid rounded border" alt="Confusion Matrix">
+      </div>
+      <div class="col-md-6">
+        <img src="{{ url_for('static', filename=metrics.results[metrics.best_model].roc_curve_chart) }}" class="img-fluid rounded border" alt="ROC Curve">
+      </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No trained model metrics found. Run <code>python train_model.py</code> to generate model comparison data.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const palette = ['#2563eb', '#0ea5a3', '#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6', '#f97316'];
+
+async function loadDashboard() {
+  const summaryRes = await fetch("{{ url_for('api_analytics_summary') }}");
+  const summary = await summaryRes.json();
+  document.getElementById('statTotal').innerText = summary.total_customers;
+  document.getElementById('statChurn').innerText = summary.churn_predicted;
+  document.getElementById('statActive').innerText = summary.active_customers;
+  document.getElementById('statPct').innerText = summary.churn_percentage + '%';
+
+  new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Churn', 'Retained'],
+      datasets: [{ data: [summary.churn_predicted, summary.active_customers], backgroundColor: ['#ef4444', '#0ea5a3'] }]
+    },
+    options: { plugins: { legend: { position: 'bottom' } } }
+  });
+
+  const chartsRes = await fetch("{{ url_for('api_analytics_charts') }}");
+  const c = await chartsRes.json();
+
+  new Chart(document.getElementById('contractChart'), {
+    type: 'bar',
+    data: { labels: Object.keys(c.contract), datasets: [{ label: 'Customers', data: Object.values(c.contract), backgroundColor: palette }] },
+    options: { plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('genderChart'), {
+    type: 'pie',
+    data: { labels: Object.keys(c.gender), datasets: [{ data: Object.values(c.gender), backgroundColor: ['#2563eb', '#f59e0b'] }] },
+    options: { plugins: { legend: { position: 'bottom' } } }
+  });
+
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: c.monthly_trend.labels.length ? c.monthly_trend.labels : ['No data'],
+      datasets: [{ label: 'Predicted Churn', data: c.monthly_trend.churn_counts.length ? c.monthly_trend.churn_counts : [0], borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.15)', fill: true, tension: 0.35 }]
+    }
+  });
+
+  new Chart(document.getElementById('internetChart'), {
+    type: 'bar',
+    data: { labels: Object.keys(c.internet_service), datasets: [{ label: 'Customers', data: Object.values(c.internet_service), backgroundColor: palette }] },
+    options: { indexAxis: 'y', plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('paymentChart'), {
+    type: 'bar',
+    data: { labels: Object.keys(c.payment_method), datasets: [{ label: 'Customers', data: Object.values(c.payment_method), backgroundColor: palette }] },
+    options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { autoSkip: false, maxRotation: 40, minRotation: 20 } } } }
+  });
+
+  new Chart(document.getElementById('tenureChart'), {
+    type: 'bar',
+    data: { labels: Object.keys(c.tenure_buckets), datasets: [{ label: 'Customers (months)', data: Object.values(c.tenure_buckets), backgroundColor: '#2563eb' }] },
+    options: { plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('chargesChart'), {
+    type: 'bar',
+    data: { labels: Object.keys(c.monthly_charge_buckets), datasets: [{ label: 'Customers ($)', data: Object.values(c.monthly_charge_buckets), backgroundColor: '#0ea5a3' }] },
+    options: { plugins: { legend: { display: false } } }
+  });
+
+  {% if metrics and metrics.results %}
+  const modelLabels = {{ metrics.results.keys() | list | tojson }};
+  const modelAcc = [{% for name, m in metrics.results.items() %}{{ m.accuracy }},{% endfor %}];
+  const modelF1 = [{% for name, m in metrics.results.items() %}{{ m.f1_score }},{% endfor %}];
+  new Chart(document.getElementById('accuracyChart'), {
+    type: 'bar',
+    data: {
+      labels: modelLabels,
+      datasets: [
+        { label: 'Accuracy', data: modelAcc, backgroundColor: '#2563eb' },
+        { label: 'F1 Score', data: modelF1, backgroundColor: '#0ea5a3' }
+      ]
+    },
+    options: { plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, max: 1 } } }
+  });
+  {% endif %}
+}
+
+loadDashboard();
+</script>
+{% endblock %}
